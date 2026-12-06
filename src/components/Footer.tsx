@@ -54,7 +54,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="link-underline hover:text-ivory"
                 >
-                  WhatsApp {w.display} <span className="ml-1 text-ivory/60">({w.country})</span>
+                  WhatsApp · {w.role} <span className="ml-1 text-ivory/60">{w.display}</span>
                   <span className="sr-only"> (opens WhatsApp in a new tab)</span>
                 </a>
               </li>
@@ -62,14 +62,14 @@ export default function Footer() {
             {site.listings.bookingCom && (
               <li>
                 <a href={site.listings.bookingCom} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ivory">
-                  View us on Booking.com<span className="sr-only"> (opens in a new tab)</span>
+                  Book &amp; reviews on Booking.com<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             )}
             {site.listings.airbnb && (
               <li>
                 <a href={site.listings.airbnb} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ivory">
-                  View us on Airbnb<span className="sr-only"> (opens in a new tab)</span>
+                  Book &amp; reviews on Airbnb<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             )}

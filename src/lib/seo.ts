@@ -74,7 +74,7 @@ export function siteGraph() {
     ...site.contact.whatsapp.map((w) => ({
       "@type": "ContactPoint",
       contactType: "reservations",
-      name: `WhatsApp (${w.country})`,
+      name: `WhatsApp — ${w.role} (${w.country})`,
       telephone: `+${w.number}`,
       url: `https://wa.me/${w.number}`,
       availableLanguage: ["English"],

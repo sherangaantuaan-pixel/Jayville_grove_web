@@ -233,12 +233,12 @@ await page.fill("#f-additional", "Vegetarian meals please.");
 // ── 8. WhatsApp (two owner-provided numbers) ─────────────────────
 {
   const EXPECTED = [
-    { country: "Australia", number: "61420400177" },
-    { country: "Sri Lanka", number: "94777974072" },
+    { country: "CEO / Founder", number: "61420400177" },
+    { country: "Hotel Manager", number: "94777974072" },
   ];
   for (const w of EXPECTED) {
     const link = page.locator(`#inquiry-form a[href^="https://wa.me/${w.number}?text="]`);
-    check(`WhatsApp button for ${w.country} (+${w.number}) present`, (await link.count()) === 1 && /WhatsApp · /i.test(await link.innerText()), w.country);
+    check(`WhatsApp button for ${w.country} (+${w.number}) present`, (await link.count()) === 1 && (await link.innerText()).toLowerCase().includes(w.country.toLowerCase()), w.country);
     const waHref = await link.getAttribute("href");
     const text = decodeURIComponent((waHref ?? "").split("?text=")[1] ?? "");
     check(`${w.country} WhatsApp message prefilled with full inquiry`, text.startsWith("Hello Jay Ville Grove,") && text.includes("Interested Experiences:") && text.includes("Thank you."));
@@ -248,7 +248,7 @@ await page.fill("#f-additional", "Vegetarian meals please.");
   const [popup] = await Promise.all([ctx.waitForEvent("page", { timeout: 5000 }).catch(() => null), first.click()]);
   if (popup) await popup.close();
   const waStatus = await page.locator("[aria-live=polite]").filter({ hasText: /WhatsApp/ }).first().innerText().catch(() => "");
-  check("WhatsApp status: 'prepared … tap Send'", /prepared in WhatsApp \(Australia number\)\. Please tap Send/.test(waStatus), waStatus.slice(0, 90));
+  check("WhatsApp status: 'prepared … tap Send'", /prepared in WhatsApp for our CEO \/ Founder\. Please tap Send/.test(waStatus), waStatus.slice(0, 90));
   await page.fill("#f-country", "");
   await page.fill("#f-lookingFor", "");
   const t2 = decodeURIComponent(((await first.getAttribute("href")) ?? "").split("?text=")[1] ?? "");
@@ -256,7 +256,7 @@ await page.fill("#f-additional", "Vegetarian meals please.");
   const footerWa = await page.$$eval("footer a[href^='https://wa.me/']", (as) => as.map((a) => a.getAttribute("href")));
   check("Footer lists both WhatsApp numbers", EXPECTED.every((w) => footerWa.some((h) => h.startsWith(`https://wa.me/${w.number}`))));
   const footerText = await page.locator("footer").innerText();
-  check("Footer shows the numbers in readable form", footerText.includes("+61 420 400 177") && footerText.includes("+94 77 797 4072"));
+  check("Footer shows the numbers with roles", footerText.includes("+61 420 400 177") && footerText.includes("+94 77 797 4072") && /ceo \/ founder/i.test(footerText) && /hotel manager/i.test(footerText));
 }
 
 // Draft persists across navigation
@@ -409,8 +409,8 @@ await bc.close();
     ["kitchen appliances", /oven, microwave, air fryer and refrigerator/],
     ["plenty of parking", /plenty of private parking/],
     ["families and friends", /suits families, groups of friends/],
-    ["availability by email or WhatsApp (both numbers)", /\+61 420 400 177 \(Australia\) or \+94 77 797 4072 \(Sri Lanka\)/],
-    ["Booking.com listing", /also listed on Booking\.com/],
+    ["availability by email or WhatsApp (both numbers, with roles)", /\+61 420 400 177 \(CEO \/ Founder, Australia\) or \+94 77 797 4072 \(Hotel Manager, Sri Lanka\)/],
+    ["Booking.com / Airbnb booking", /You can book Jay Ville Grove on Booking\.com and Airbnb/],
   ]) check(`Q&A: ${label}`, re.test(qa));
   const llms = await (await page.request.get(BASE + "/llms.txt")).text();
   check("llms.txt: both WhatsApp numbers + email", llms.includes("+61 420 400 177") && llms.includes("+94 77 797 4072") && llms.includes("jayvillegrove@gmail.com"));
@@ -429,7 +429,7 @@ await bc.close();
   check("Structured data: 4 full bathrooms + 1 powder room", house?.numberOfFullBathrooms === 4 && house?.numberOfPartialBathrooms === 1);
   check("No review/rating markup (not allowed for self-hosted or copied reviews)", !JSON.stringify(graph).includes("AggregateRating") && !JSON.stringify(graph).includes('"Review"'));
   const revLink = await page.locator("#reviews-title").locator("xpath=ancestor::section").locator("a[href*='booking.com']").getAttribute("href").catch(() => null);
-  check("Home: 'Read our reviews on Booking.com' link", (revLink ?? "").includes("booking.com/hotel/lk/jay-ville-grove") && (revLink ?? "").includes("#tab-reviews"));
+  check("Home: Booking.com book/reviews link", (revLink ?? "").includes("booking.com/hotel/lk/jay-ville-grove"));
 }
 
 // ── 10h. Platform and social links ──
@@ -440,7 +440,7 @@ await bc.close();
   check("Footer links Facebook page", f.includes("https://www.facebook.com/share/18dieWsopc/"));
   check("Footer links Booking.com and Google", f.some((h) => h?.includes("booking.com/hotel/lk/jay-ville-grove")) && f.includes("https://share.google/JT9Tu2EGRYoamozfv"));
   const rev = await page.locator("#reviews-title").locator("xpath=ancestor::section").locator("a").evaluateAll((as) => as.map((a) => a.textContent.trim()));
-  check("Reviews section links Booking.com, Airbnb and Google", ["Booking.com", "Airbnb", "Google"].every((n) => rev.some((t) => t.includes(`on ${n}`))), rev.join(" | "));
+  check("Reviews section: book/reviews on Booking.com and Airbnb, reviews on Google", rev.some((t) => t.includes("Book or read reviews on Booking.com")) && rev.some((t) => t.includes("Book or read reviews on Airbnb")) && rev.some((t) => t.includes("reviews on Google")), rev.join(" | "));
   const graph = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((x) => { const j = JSON.parse(x.textContent); return j["@graph"] ?? [j]; }));
   const same = graph.find((n) => n["@type"] === "LodgingBusiness")?.sameAs ?? [];
   check("Structured data sameAs: Google, Booking.com, Airbnb, Facebook", ["share.google", "booking.com", "airbnb.com/rooms/1812651010367352613", "facebook.com"].every((k) => same.some((u) => u.includes(k))));

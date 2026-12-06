@@ -40,9 +40,9 @@ export const site = {
      * `number` is international format without "+" or leading zeros (what wa.me expects).
      */
     whatsapp: [
-      { country: "Australia", display: "+61 420 400 177", number: "61420400177" },
-      { country: "Sri Lanka", display: "+94 77 797 4072", number: "94777974072" },
-    ] as { country: string; display: string; number: string }[],
+      { role: "CEO / Founder", country: "Australia", display: "+61 420 400 177", number: "61420400177" },
+      { role: "Hotel Manager", country: "Sri Lanka", display: "+94 77 797 4072", number: "94777974072" },
+    ] as { role: string; country: string; display: string; number: string }[],
     /** Optional public phone number for calls, international format. */
     phone: null as string | null,
   },

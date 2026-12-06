@@ -74,11 +74,12 @@ export default function LocationPage() {
       <section className="pt-16 md:pt-24" aria-labelledby="location-title">
         <div className="container-grove grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow">
-              Location · {site.location.area}, {site.location.region}
-            </p>
-            <h1 id="location-title" className="display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.25rem]">
+            <h1 id="location-title">
+              <span className="eyebrow">Private Villa in {site.area.district.name} · {site.location.region}, {site.location.country}</span>
+              <span className="sr-only"> — </span>
+              <span className="block display mt-6 text-[2.7rem] sm:text-6xl lg:text-[5.25rem]">
               Between Colombo, the airport <em>&amp; the hill country</em>
+            </span>
             </h1>
           </div>
           <p className="lede md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">

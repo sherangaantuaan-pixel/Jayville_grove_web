@@ -136,8 +136,8 @@ export function InquiryBand({
                 rel="noopener noreferrer"
                 className="btn btn-ghost-light"
               >
-                WhatsApp · {w.country}
-                <span className="sr-only"> ({w.display}, opens WhatsApp in a new tab)</span>
+                WhatsApp · {w.role}
+                <span className="sr-only"> ({w.display}, {w.country}; opens WhatsApp in a new tab)</span>
               </a>
             ))}
             <a href={`mailto:${site.contact.email}`} className="btn btn-ghost-light">

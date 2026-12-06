@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/inquiry";
 import JsonLd from "@/components/JsonLd";
 import { InquiryBand } from "@/components/ui";
 
-const TITLE = "Questions & Answers";
+const TITLE = "Villa Q&A — Private Villa near Colombo";
 const DESCRIPTION =
   "Jay Ville Grove Q&A: en-suite rooms, Wi-Fi, kitchen, cook and housekeeping on request, check-in times, pool, parking, and drive times to Colombo and the airport.";
 
@@ -31,9 +31,12 @@ export default function QuestionsPage() {
       <section className="pt-16 pb-12 md:pt-24 md:pb-16" aria-labelledby="qa-title">
         <div className="container-grove grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow">Questions &amp; Answers</p>
-            <h1 id="qa-title" className="display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
+            <h1 id="qa-title">
+              <span className="eyebrow">Questions &amp; Answers · Private Villa near Colombo</span>
+              <span className="sr-only"> — </span>
+              <span className="block display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
               Good <em>to know</em>
+            </span>
             </h1>
           </div>
           <p className="lede text-muted md:col-span-4 md:col-start-9">

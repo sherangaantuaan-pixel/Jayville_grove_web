@@ -261,9 +261,12 @@ export default function ExperiencesPage() {
           </span>
         </div>
         <div data-hero-copy className="hero-copy on-dark container-grove relative z-10 mt-auto pt-28 pb-16 sm:pb-20">
-          <p className="eyebrow">Discover Sri Lanka, Naturally</p>
-          <h1 id="exp-hero-title" className="display mt-6 text-[2.9rem] leading-[0.95] xs:text-[3.4rem] sm:text-7xl lg:text-[7.5rem]">
+          <h1 id="exp-hero-title">
+            <span className="eyebrow">Experiences near {site.location.area} · Discover Sri Lanka, Naturally</span>
+            <span className="sr-only"> — </span>
+            <span className="block display mt-6 text-[2.9rem] leading-[0.95] xs:text-[3.4rem] sm:text-7xl lg:text-[7.5rem]">
             Beyond <em>the stay</em>
+          </span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-ivory/90">
             Discover moments rooted in nature, culture and tradition — arranged privately, at your pace.

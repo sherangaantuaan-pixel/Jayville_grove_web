@@ -105,14 +105,17 @@ export default function VillaPage() {
       <section className="pt-16 md:pt-24" aria-labelledby="villa-title">
         <div className="container-grove grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow">The Villa · {site.stay.bedrooms} Bedrooms · Private Pool</p>
-            <h1 id="villa-title" className="display mt-6 text-[3rem] sm:text-7xl lg:text-[6rem]">
+            <h1 id="villa-title">
+              <span className="eyebrow">{site.stay.bedrooms}-Bedroom Private Villa · {site.location.area}, {site.location.country}</span>
+              <span className="sr-only"> — </span>
+              <span className="block display mt-6 text-[3rem] sm:text-7xl lg:text-[6rem]">
               A private home <em>in the grove</em>
+            </span>
             </h1>
           </div>
           <p className="lede text-muted md:col-span-4 md:col-start-9">
-            {NumberWord(site.stay.bedrooms)} bedrooms, {numberWord(site.stay.bathrooms)} bathrooms, a private pool, a barbecue and hopper and
-            koththu stations — set among coconut palms in{" "}
+            {NumberWord(site.stay.bedrooms)} air-conditioned bedrooms, each with its own attached bathroom, a powder room, Wi-Fi throughout,
+            a private pool, a barbecue and hopper and koththu stations — set among coconut palms in{" "}
             {site.location.area}, {site.location.country}.
           </p>
         </div>

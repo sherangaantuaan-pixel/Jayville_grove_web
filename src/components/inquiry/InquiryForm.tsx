@@ -22,7 +22,7 @@ import ExperienceMultiSelect from "./ExperienceMultiSelect";
 type Status =
   | { kind: "idle" }
   | { kind: "invalid"; count: number }
-  | { kind: "whatsapp"; url: string; country: string }
+  | { kind: "whatsapp"; url: string; role: string }
   | { kind: "email"; truncated: boolean };
 
 const noopSubscribe = () => () => {};
@@ -282,21 +282,25 @@ export default function InquiryForm() {
                     className="btn btn-primary w-full min-h-16! flex-col gap-1! py-3!"
                     onClick={() => {
                       setCopied("idle");
-                      setStatus({ kind: "whatsapp", url: w.url, country: w.country });
+                      setStatus({ kind: "whatsapp", url: w.url, role: w.role });
                     }}
                   >
                     <span className="inline-flex items-center gap-3">
-                      <WhatsAppIcon /> WhatsApp · {w.country}
+                      <WhatsAppIcon /> WhatsApp · {w.role}
                     </span>
-                    <span className="text-[0.7rem] tracking-[0.12em] opacity-80">{w.display}</span>
+                    <span className="text-[0.7rem] tracking-[0.12em] opacity-80">
+                      {w.display} · {w.country}
+                    </span>
                     <span className="sr-only"> (opens WhatsApp in a new tab)</span>
                   </a>
                 ) : (
                   <button key={w.number} type="button" className="btn btn-primary w-full min-h-16! flex-col gap-1! py-3!" onClick={revealErrors}>
                     <span className="inline-flex items-center gap-3">
-                      <WhatsAppIcon /> WhatsApp · {w.country}
+                      <WhatsAppIcon /> WhatsApp · {w.role}
                     </span>
-                    <span className="text-[0.7rem] tracking-[0.12em] opacity-80">{w.display}</span>
+                    <span className="text-[0.7rem] tracking-[0.12em] opacity-80">
+                      {w.display} · {w.country}
+                    </span>
                   </button>
                 ),
               )
@@ -316,7 +320,9 @@ export default function InquiryForm() {
                 </p>
               </>
             )}
-            {waOptions.length > 1 && <p className="text-sm text-muted">Message whichever number suits you — both reach our team.</p>}
+            {waOptions.length > 1 && (
+              <p className="text-sm text-muted">Message whichever suits you — our founder or our manager on site in Sri Lanka.</p>
+            )}
           </div>
 
           {/* Email */}
@@ -358,7 +364,7 @@ export default function InquiryForm() {
           {status.kind === "whatsapp" && (
             <div className="border-l-2 border-gold bg-sand/50 px-5 py-5">
               <p className="font-medium text-palm">
-                Your inquiry has been prepared in WhatsApp ({status.country} number). Please tap Send to complete it.
+                Your inquiry has been prepared in WhatsApp for our {status.role}. Please tap Send to complete it.
               </p>
               <p className="mt-2 text-sm text-muted">
                 If WhatsApp did not open,{" "}

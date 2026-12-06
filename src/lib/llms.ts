@@ -10,7 +10,7 @@ const u = (p: string) => new URL(p, site.url).toString();
 function keyFacts() {
   const loc = site.location;
   const s = site.stay;
-  const wa = whatsappLines.map((w) => `${w.display} (${w.country}, https://wa.me/${w.number})`).join("; ");
+  const wa = whatsappLines.map((w) => `${w.display} (${w.role}, ${w.country}; https://wa.me/${w.number})`).join("; ");
   const listings = [site.listings.bookingCom && `Booking.com: ${site.listings.bookingCom}`, site.listings.airbnb && `Airbnb: ${site.listings.airbnb}`].filter(Boolean);
   return [
     `- **What it is:** a private luxury villa (whole-villa stay, not a hotel) in ${loc.area}, ${site.area.district.name}, ${loc.region}, ${loc.country} — north of Colombo, close to Bandaranaike International Airport.`,

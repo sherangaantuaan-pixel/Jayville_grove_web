@@ -64,11 +64,12 @@ export default function HomePage() {
         </div>
 
         <div data-hero-copy className="hero-copy on-dark container-grove relative z-10 mt-auto pt-28 pb-16 sm:pb-24 md:pb-20">
-          <p className="eyebrow">
-            Private Pool Villa · {site.location.area}, {site.location.country}
-          </p>
-          <h1 id="hero-title" className="display mt-5 max-w-4xl text-[2.55rem] leading-[0.98] xs:text-[3.1rem] sm:mt-6 sm:text-7xl lg:text-[6.5rem]">
+          <h1 id="hero-title">
+            <span className="eyebrow">Private Pool Villa · {site.location.area}, {site.location.country}</span>
+            <span className="sr-only"> — </span>
+            <span className="block display mt-5 max-w-4xl text-[2.55rem] leading-[0.98] xs:text-[3.1rem] sm:mt-6 sm:text-7xl lg:text-[6.5rem]">
             A private sanctuary <em>beneath the palms</em>
+          </span>
           </h1>
           <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-ivory/90 sm:mt-6 sm:text-base md:text-lg">
             {NumberWord(site.stay.bedrooms)} bedrooms, a private pool and a garden of coconut palms — with a barbecue, hopper and

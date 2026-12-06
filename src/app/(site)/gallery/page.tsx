@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 import { numberWord } from "@/lib/format";
 import { imgUrl } from "@/lib/image-loader";
 
-const TITLE = "Villa Photo Gallery";
+const TITLE = "Villa Photos — Private Pool Villa in Gampaha";
 const DESCRIPTION = `Photographs of Jay Ville Grove in Gampaha, Sri Lanka: the private pool and palm gardens, light-filled living and dining rooms, ${numberWord(site.stay.bedrooms)} bedrooms and ${numberWord(site.stay.bathrooms)} bathrooms.`;
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/gallery" });
@@ -49,13 +49,18 @@ export default function GalleryPage() {
         <div className="container-grove">
           <div className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className="eyebrow">Villa Photo Gallery</p>
-              <h1 id="gallery-title" className="display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
+              <h1 id="gallery-title">
+                <span className="eyebrow">Photos · Private Pool Villa in {site.location.area}, {site.location.country}</span>
+                <span className="sr-only"> — </span>
+                <span className="block display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
                 The villa, <em>in detail</em>
+              </span>
               </h1>
             </div>
             <p className="lede text-muted md:col-span-4 md:col-start-9">
-              Every photograph here was taken at Jay Ville Grove — by day in the garden, and by lamplight inside.
+              Every photograph here was taken at Jay Ville Grove — by day in the garden, and by lamplight inside. A private{" "}
+              {numberWord(site.stay.bedrooms)}-bedroom pool villa in {site.location.area}, {site.area.district.name}, about 35 minutes from
+              the airport and 45 minutes from Colombo.
             </p>
           </div>
           <div className="mt-14">

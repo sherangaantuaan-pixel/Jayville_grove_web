@@ -10,9 +10,9 @@ import { Frame } from "@/components/ui";
 import { LogoFull } from "@/components/Logo";
 import JsonLd from "@/components/JsonLd";
 
-const TITLE = "Inquiries & Availability";
+const TITLE = "Book Your Stay · Private Villa in Gampaha";
 const DESCRIPTION =
-  "Ask Jay Ville Grove about availability by WhatsApp or email. Share your dates, guests and the Sri Lankan experiences you'd like, and we'll reply personally.";
+  "Check availability at Jay Ville Grove, a private villa near Colombo and the airport. Message our founder or manager on WhatsApp, or email — we reply personally.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/inquiries" });
 
@@ -30,9 +30,12 @@ export default function InquiriesPage() {
       <section className="pt-16 pb-16 md:pt-24 md:pb-20" aria-labelledby="inq-title">
         <div className="container-grove grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="eyebrow">Inquiries &amp; Availability</p>
-            <h1 id="inq-title" className="display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
+            <h1 id="inq-title">
+              <span className="eyebrow">Book Your Stay · Check Availability</span>
+              <span className="sr-only"> — </span>
+              <span className="block display mt-6 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
               Plan your stay <em>with us</em>
+            </span>
             </h1>
           </div>
           <p className="lede text-muted md:col-span-4 md:col-start-9">
@@ -95,7 +98,7 @@ export default function InquiriesPage() {
                   </li>
                   {whatsappLines.map((w) => (
                     <li key={w.number}>
-                      <span className="text-sm text-muted">WhatsApp · {w.country}</span>
+                      <span className="text-sm text-muted">WhatsApp · {w.role} ({w.country})</span>
                       <br />
                       <a
                         href={buildWhatsAppUrl(w.number, "Hello Jay Ville Grove, I would like to check availability for a stay.")}
@@ -110,7 +113,7 @@ export default function InquiriesPage() {
                   ))}
                   {(site.listings.bookingCom || site.listings.airbnb) && (
                     <li>
-                      <span className="text-sm text-muted">Also listed on</span>
+                      <span className="text-sm text-muted">Book or read our reviews on</span>
                       <br />
                       {site.listings.bookingCom && (
                         <a href={site.listings.bookingCom} target="_blank" rel="noopener noreferrer" className="link-underline text-palm">

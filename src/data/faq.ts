@@ -112,8 +112,8 @@ export const faq: QAGroup[] = [
       ...(listingsList
         ? [
             {
-              q: `Is Jay Ville Grove on ${listingsList}?`,
-              a: `Yes. Jay Ville Grove is also listed on ${listingsList}. You are always welcome to contact us directly by email or WhatsApp.`,
+              q: `Can I book Jay Ville Grove on ${listingsList}?`,
+              a: `Yes. You can book Jay Ville Grove on ${listingsList}, where you can also read reviews from our guests. You are always welcome to book directly with us by email or WhatsApp instead.`,
             },
           ]
         : []),

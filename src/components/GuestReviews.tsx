@@ -8,10 +8,10 @@ import { reviews } from "@/data/reviews";
  */
 export default function GuestReviews() {
   const platforms = [
-    site.listings.bookingCom && { name: "Booking.com", href: `${site.listings.bookingCom}#tab-reviews` },
-    site.listings.airbnb && { name: "Airbnb", href: site.listings.airbnb },
-    { name: "Google", href: site.googleProfileUrl },
-  ].filter(Boolean) as { name: string; href: string }[];
+    site.listings.bookingCom && { name: "Booking.com", href: site.listings.bookingCom, label: "Book or read reviews on Booking.com" },
+    site.listings.airbnb && { name: "Airbnb", href: site.listings.airbnb, label: "Book or read reviews on Airbnb" },
+    { name: "Google", href: site.googleProfileUrl, label: "Read our reviews on Google" },
+  ].filter(Boolean) as { name: string; href: string; label: string }[];
   if (!platforms.length && !reviews.length) return null;
 
   return (
@@ -20,7 +20,7 @@ export default function GuestReviews() {
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="eyebrow" data-reveal>
-              Guest reviews
+              Reviews &amp; booking
             </p>
             <h2 id="reviews-title" className="display mt-6 text-[2.6rem] sm:text-5xl lg:text-6xl" data-reveal>
               What our guests <em>say</em>
@@ -28,8 +28,8 @@ export default function GuestReviews() {
           </div>
           <p className="text-muted md:col-span-4 md:col-start-9" data-reveal>
             {reviews.length
-              ? "In their own words, from our listings. Read every review on the platforms below."
-              : "Read genuine reviews from guests who have stayed with us."}
+              ? "In their own words, from our listings. Read every review — or book your stay — on the platforms below."
+              : "Read genuine reviews from guests who have stayed with us. You can also book Jay Ville Grove on Booking.com and Airbnb — or directly with us by WhatsApp or email."}
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function GuestReviews() {
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal>
             {platforms.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Read our reviews on {p.name}
+                {p.label}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
