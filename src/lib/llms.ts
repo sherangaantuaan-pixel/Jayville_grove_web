@@ -28,7 +28,8 @@ function keyFacts() {
     `- **Check-in / check-out:** usually check-in from ${s.checkIn}, check-out by ${s.checkOut}`,
     `- **Check availability (direct):** email ${site.contact.email}${wa ? `; WhatsApp ${wa}` : ""}; or the inquiry form at ${u("/inquiries")}`,
     ...(listings.length ? [`- **Also listed on:** ${listings.join("; ")}`] : []),
-    `- **Google Business Profile:** ${site.googleProfileUrl}`,
+    `- **Google Business Profile (map & reviews):** ${site.googleProfileUrl}`,
+    ...(site.social.facebook ? [`- **Facebook:** ${site.social.facebook}`] : []),
     `- **Rates:** not published online; provided on inquiry.`,
   ];
 }

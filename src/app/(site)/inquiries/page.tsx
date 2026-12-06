@@ -125,11 +125,20 @@ export default function InquiriesPage() {
                       )}
                     </li>
                   )}
+                  {site.social.facebook && (
+                    <li>
+                      <span className="text-sm text-muted">Facebook</span>
+                      <br />
+                      <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="link-underline text-palm">
+                        Follow Jay Ville Grove<span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  )}
                   <li>
                     <span className="text-sm text-muted">Google</span>
                     <br />
                     <a href={site.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="link-underline text-palm">
-                      View our Google profile<span className="sr-only"> (opens in a new tab)</span>
+                      Google Maps &amp; reviews<span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 </ul>

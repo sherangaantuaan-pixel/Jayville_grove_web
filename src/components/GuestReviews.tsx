@@ -9,7 +9,8 @@ import { reviews } from "@/data/reviews";
 export default function GuestReviews() {
   const platforms = [
     site.listings.bookingCom && { name: "Booking.com", href: `${site.listings.bookingCom}#tab-reviews` },
-    site.listings.airbnb && { name: "Airbnb", href: `${site.listings.airbnb}#reviews` },
+    site.listings.airbnb && { name: "Airbnb", href: site.listings.airbnb },
+    { name: "Google", href: site.googleProfileUrl },
   ].filter(Boolean) as { name: string; href: string }[];
   if (!platforms.length && !reviews.length) return null;
 
@@ -56,7 +57,7 @@ export default function GuestReviews() {
         )}
 
         {platforms.length > 0 && (
-          <div className="mt-12 flex flex-col gap-3 sm:flex-row" data-reveal>
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal>
             {platforms.map((p) => (
               <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Read our reviews on {p.name}

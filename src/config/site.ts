@@ -53,7 +53,7 @@ export const site = {
    */
   listings: {
     bookingCom: "https://www.booking.com/hotel/lk/jay-ville-grove.en-gb.html" as string | null,
-    airbnb: null as string | null,
+    airbnb: "https://www.airbnb.com/rooms/1812651010367352613" as string | null,
   },
 
   /** Google Business Profile. The share link is retained until the full listing URL is confirmed. */
@@ -281,7 +281,7 @@ export const site = {
 
   social: {
     instagram: null as string | null,
-    facebook: null as string | null,
+    facebook: "https://www.facebook.com/share/18dieWsopc/" as string | null,
     tiktok: null as string | null,
     youtube: null as string | null,
   },

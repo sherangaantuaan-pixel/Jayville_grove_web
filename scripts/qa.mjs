@@ -432,6 +432,22 @@ await bc.close();
   check("Home: 'Read our reviews on Booking.com' link", (revLink ?? "").includes("booking.com/hotel/lk/jay-ville-grove") && (revLink ?? "").includes("#tab-reviews"));
 }
 
+// ── 10h. Platform and social links ──
+{
+  await page.goto(BASE + "/");
+  const f = await page.$$eval("footer a", (as) => as.map((a) => a.getAttribute("href")));
+  check("Footer links Airbnb listing", f.includes("https://www.airbnb.com/rooms/1812651010367352613"));
+  check("Footer links Facebook page", f.includes("https://www.facebook.com/share/18dieWsopc/"));
+  check("Footer links Booking.com and Google", f.some((h) => h?.includes("booking.com/hotel/lk/jay-ville-grove")) && f.includes("https://share.google/JT9Tu2EGRYoamozfv"));
+  const rev = await page.locator("#reviews-title").locator("xpath=ancestor::section").locator("a").evaluateAll((as) => as.map((a) => a.textContent.trim()));
+  check("Reviews section links Booking.com, Airbnb and Google", ["Booking.com", "Airbnb", "Google"].every((n) => rev.some((t) => t.includes(`on ${n}`))), rev.join(" | "));
+  const graph = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((x) => { const j = JSON.parse(x.textContent); return j["@graph"] ?? [j]; }));
+  const same = graph.find((n) => n["@type"] === "LodgingBusiness")?.sameAs ?? [];
+  check("Structured data sameAs: Google, Booking.com, Airbnb, Facebook", ["share.google", "booking.com", "airbnb.com/rooms/1812651010367352613", "facebook.com"].every((k) => same.some((u) => u.includes(k))));
+  const llms = await (await page.request.get(BASE + "/llms.txt")).text();
+  check("llms.txt lists Airbnb and Facebook", llms.includes("airbnb.com/rooms/1812651010367352613") && llms.includes("facebook.com/share/18dieWsopc"));
+}
+
 // ── 10f. Every animated photo and text block is actually revealed once scrolled to ──
 for (const [label, opts] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
   const rc = await browser.newContext(opts);

@@ -75,7 +75,7 @@ export default function Footer() {
             )}
             <li>
               <a href={site.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-ivory">
-                Find us on Google<span className="sr-only"> (opens in a new tab)</span>
+                Google Maps &amp; reviews<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>
@@ -94,8 +94,9 @@ export default function Footer() {
             <ul className="mt-6 flex flex-wrap gap-4 text-sm">
               {socials.map(([name, url]) => (
                 <li key={name}>
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="capitalize text-ivory/85 hover:text-ivory">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="link-underline capitalize text-ivory/85 hover:text-ivory">
                     {name}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}
