@@ -448,6 +448,20 @@ await bc.close();
   check("llms.txt lists Airbnb and Facebook", llms.includes("airbnb.com/rooms/1812651010367352613") && llms.includes("facebook.com/share/18dieWsopc"));
 }
 
+// ── 10i. Link-preview (share) card: WhatsApp, Facebook, LinkedIn, X ──
+{
+  await page.goto(BASE + "/");
+  const og = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')].map((m) => [m.getAttribute("property") || m.getAttribute("name"), m.getAttribute("content")])));
+  check("Share image is the villa + pool photo (og-home.jpg, 1200×630)", og["og:image"]?.endsWith("/og/og-home.jpg") && og["og:image:width"] === "1200" && og["og:image:height"] === "630");
+  check("Share title does not repeat the name", og["og:title"] === "Jay Ville Grove — Private Villa near Colombo & Airport, Sri Lanka");
+  check("Share description: key facts + how to book, ≤ 160 chars", /Gampaha/.test(og["og:description"] ?? "") && /WhatsApp or email/.test(og["og:description"] ?? "") && (og["og:description"] ?? "").length <= 160, String((og["og:description"] ?? "").length));
+  check("Share image alt describes the villa and pool", /villa and its private pool/.test(og["og:image:alt"] ?? ""));
+  check("X/Twitter large card with the same image", og["twitter:card"] === "summary_large_image" && og["twitter:image"]?.endsWith("/og/og-home.jpg"));
+  const img = await page.request.get(BASE + "/og/og-home.jpg");
+  const bytes = (await img.body()).length;
+  check("Share image loads and is under 300 KB (WhatsApp limit)", img.status() === 200 && bytes < 300 * 1024, `${Math.round(bytes / 1024)} KB`);
+}
+
 // ── 10f. Every animated photo and text block is actually revealed once scrolled to ──
 for (const [label, opts] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]]) {
   const rc = await browser.newContext(opts);

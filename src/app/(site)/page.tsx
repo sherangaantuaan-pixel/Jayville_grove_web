@@ -19,7 +19,13 @@ const TITLE = `${site.name} — Private Villa near Colombo & Airport, Sri Lanka`
 const DESCRIPTION = `Private ${site.stay.bedrooms}-bedroom luxury villa in Gampaha District, Western Province, Sri Lanka — 35 min from the airport, 45 min from Colombo. Pool, Wi-Fi, en-suite rooms.`;
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" }),
+  ...pageMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: "/",
+    socialTitle: TITLE,
+    socialDescription: `Private ${site.stay.bedrooms}-bedroom luxury pool villa in Gampaha, Sri Lanka — 35 min from the airport, 45 min from Colombo. En-suite rooms, Wi-Fi, BBQ. Book on WhatsApp or email.`,
+  }),
   title: { absolute: TITLE },
 };
 

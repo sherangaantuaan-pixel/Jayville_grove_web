@@ -6,6 +6,9 @@ import { imgUrl } from "@/lib/image-loader";
 
 const abs = (path: string) => new URL(path, site.url).toString();
 
+/** Alt text for the link-preview image (the villa and pool at an angle). */
+export const SHARE_IMAGE_ALT = "Jay Ville Grove — the villa and its private pool among coconut palms in Gampaha, Sri Lanka";
+
 export const ids = {
   website: () => abs("/#website"),
   lodging: () => abs("/#lodging"),
@@ -18,26 +21,34 @@ export function pageMetadata({
   description,
   path,
   image = "/og/og-home.jpg",
-  imageAlt = "Jay Ville Grove — private pool villa among coconut palms in Gampaha, Sri Lanka",
+  imageAlt = SHARE_IMAGE_ALT,
+  socialTitle,
+  socialDescription,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
   imageAlt?: string;
+  /** Title shown in WhatsApp / Facebook / LinkedIn link previews (defaults to "<title> · Jay Ville Grove"). */
+  socialTitle?: string;
+  /** Description shown in link previews (defaults to the page description). */
+  socialDescription?: string;
 }): Metadata {
+  const ogTitle = socialTitle ?? `${title} · ${site.name}`;
+  const ogDescription = socialDescription ?? description;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} · ${site.name}`,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       url: path,
       type: "website",
       images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: `${title} · ${site.name}`, description, images: [image] },
+    twitter: { card: "summary_large_image", title: ogTitle, description: ogDescription, images: [{ url: image, alt: imageAlt }] },
   };
 }
 

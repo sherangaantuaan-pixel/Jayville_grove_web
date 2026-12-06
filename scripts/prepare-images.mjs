@@ -171,8 +171,7 @@ async function brand() {
       .toFile(out);
   };
   await ensure(p("public/og"));
-  await og(p("Images/20261101_114643.jpg copy.jpg"), p("public/og/og-home.jpg"));
-  await og(p("Images/20261101_113534.jpg copy.jpg"), p("public/og/og-villa.jpg"));
+  // Home and Villa share images: see shareImage() below.
   try {
     await og(p("assets/experiences/paddy-dawn.png"), p("public/og/og-experiences.jpg"));
   } catch {
@@ -235,8 +234,32 @@ async function heroes(filter) {
   console.log("heroes:", Object.entries(meta).map(([k, v]) => `${k} ${v.width}×${v.height}`).join(", "));
 }
 
+/**
+ * The link-preview ("share") image for WhatsApp, Facebook, LinkedIn, iMessage, X…: 1200×630.
+ * Full-bleed photo of the villa and pool at an angle (owner's choice), framed to exclude both
+ * watermarks (logo top-left, caption bottom-right), with a small official-logo plate in the corner.
+ * The centre stays on the villa and pool, so square crops (WhatsApp) still show both.
+ */
+async function shareImage() {
+  const src = p("Images", "20261101_113534.jpg copy.jpg");
+  const m = await sharp(src).metadata();
+  const left = Math.round(m.width * 0.13);
+  const width = m.width - left;
+  const height = Math.round(width / (1200 / 630));
+  const top = Math.round(m.height * 0.12);
+  const photo = await sharp(src).rotate().extract({ left, top, width, height }).resize(1200, 630).toBuffer();
+  const logo = await sharp(p("public/brand/jay-ville-grove-logo.jpg")).resize({ width: 128 }).toBuffer();
+  const lm = await sharp(logo).metadata();
+  await ensure(p("public/og"));
+  for (const out of ["og-home.jpg", "og-villa.jpg"]) {
+    await sharp(photo).composite([{ input: logo, left: 32, top: 630 - 32 - lm.height }]).jpeg({ quality: 86, mozjpeg: true }).toFile(p("public/og", out));
+  }
+  console.log("share images: og-home.jpg, og-villa.jpg");
+}
+
 const only = process.argv[2];
 if (!only || only === "villa") await villa();
 if (!only || only === "experiences") await experiences();
 if (!only || only === "brand") await brand();
-if (!only || only === "heroes") await heroes(process.argv[3]); // e.g. `npm run images heroes hero-villa-terrace-portrait`
+if (!only || only === "heroes") await heroes(process.argv[3]);
+if (!only || only === "share") await shareImage(); // e.g. `npm run images heroes hero-villa-terrace-portrait`

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
-    images: [{ url: "/og/og-home.jpg", width: 1200, height: 630, alt: "Jay Ville Grove — private pool beneath coconut palms" }],
+    images: [{ url: "/og/og-home.jpg", width: 1200, height: 630, alt: "Jay Ville Grove — the villa and its private pool among coconut palms in Gampaha, Sri Lanka" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false, email: false, address: false },
