@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+build/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.env
+.DS_Store
+/qa-screenshots/
+.data/
+/test-results/
+
+# Original full-resolution photos and raw source files: kept locally (back them up), not in the repository.
+/Images/
+/assets/
+/scratchpad/

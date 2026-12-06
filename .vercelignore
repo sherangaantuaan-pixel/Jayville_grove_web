@@ -1,0 +1,5 @@
+# Original full-resolution photographs and raw AI source files are not needed at runtime.
+# Optimised copies live in /public. Keep the originals safe in your own backup.
+Images/
+assets/
+qa-screenshots/
