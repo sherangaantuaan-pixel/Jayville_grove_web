@@ -1,10 +1,42 @@
 # Jay Ville Grove — Website
 
-The official website for **Jay Ville Grove · Nature, Heritage & Luxury Living**, a private villa in Gampaha, Sri Lanka.
+The official website for **Jay Ville Grove · Nature, Heritage & Luxury Living**: a private four-bedroom luxury villa with a pool in Gampaha District, Western Province, Sri Lanka, about 35 minutes from Bandaranaike International Airport and 45 minutes from Colombo.
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and GSAP. The public pages are pre-rendered as static HTML.
+**What the site does:** presents the villa, its experiences and location, and turns visitors into inquiries. Every "Book Your Stay" button opens an inquiry form that hands the guest's message to **WhatsApp** (CEO / Founder or Hotel Manager) or **email**, ready to send. Guests can also book or read reviews on Booking.com, Airbnb and Google.
 
-> **Launch mode: landing page.** Every "Book Your Stay" button opens the inquiry form, which hands each inquiry to WhatsApp or email. The built **booking request flow** (`/book`) and private **management dashboard** (`/admin`, Supabase Postgres + Auth) are **switched off**: `/book` redirects to the inquiry form, and `/admin` and the calendar endpoints return 404. To switch them on later, set `NEXT_PUBLIC_BOOKING_SYSTEM=on` with the variables in [docs/GO-LIVE.md](docs/GO-LIVE.md) and redeploy (see `src/config/features.ts`).
+## At a glance
+
+| | |
+|---|---|
+| **Stack** | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP (decorative only) |
+| **Pages** | Home, The Villa, Experiences, Location, Gallery, Inquiries, Q&A (all pre-rendered static HTML) |
+| **Business details** | One file: [`src/config/site.ts`](src/config/site.ts): WhatsApp numbers, email, check-in times, amenities, links |
+| **Q&A text** | [`src/data/faq.ts`](src/data/faq.ts) |
+| **Guest reviews** | [`src/data/reviews.ts`](src/data/reviews.ts) (real reviews only, word for word) |
+| **Search & AI files** | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, plus schema.org structured data, all generated from the config |
+| **Hosting** | Vercel (no environment variables required for the landing page) |
+| **Quality checks** | `npm run test:e2e`: 300+ automated checks (pages, SEO, accessibility, mobile, inquiry flow) |
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production build (use this to judge speed)
+```
+
+## Folder guide
+
+```
+src/config/site.ts      ← business details (edit this first)
+src/app/(site)/         ← the public pages
+src/components/         ← header, footer, inquiry form, gallery, reviews…
+src/data/               ← Q&A, experiences, photo list, reviews
+public/img/             ← optimised photos (AVIF + WebP)
+docs/                   ← owner guide, go-live checklist, QA report, SEO notes
+```
+
+> **Launch mode: landing page.** A full online **booking system** (`/book`) and private **management dashboard** (`/admin`, Supabase Postgres + Auth) are built into this codebase but **switched off**: `/book` redirects to the inquiry form, and `/admin` and the calendar endpoints return 404. To switch them on later, set `NEXT_PUBLIC_BOOKING_SYSTEM=on` with the variables in [docs/GO-LIVE.md](docs/GO-LIVE.md) and redeploy (see `src/config/features.ts`).
 
 | Read next | For |
 |---|---|
